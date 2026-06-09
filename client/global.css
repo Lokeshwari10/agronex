@@ -1,0 +1,472 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap");
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 60 30% 98%;
+    --foreground: 142 76% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 142 76% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 142 76% 5%;
+
+    --primary: 142 76% 24%;
+    --primary-foreground: 60 30% 98%;
+
+    --secondary: 36 86% 33%;
+    --secondary-foreground: 60 30% 98%;
+
+    --muted: 60 20% 90%;
+    --muted-foreground: 142 20% 40%;
+
+    --accent: 142 76% 90%;
+    --accent-foreground: 142 76% 24%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 60 30% 98%;
+
+    --border: 142 20% 85%;
+    --input: 142 20% 85%;
+    --ring: 142 76% 24%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 60 30% 96%;
+    --sidebar-foreground: 142 76% 10%;
+    --sidebar-primary: 142 76% 24%;
+    --sidebar-primary-foreground: 60 30% 98%;
+    --sidebar-accent: 142 20% 90%;
+    --sidebar-accent-foreground: 142 76% 24%;
+    --sidebar-border: 142 20% 85%;
+    --sidebar-ring: 142 76% 24%;
+    
+    /* WeatherAndRadar.in Palette */
+    --weather-primary: 202 100% 23%; /* #004d73 - Deep Navy */
+    --weather-secondary: 202 100% 35%; /* #0074ad - Royal Blue */
+    --weather-accent: 48 100% 50%; /* #ffcc00 - Sunny Yellow */
+    --weather-bg: 210 20% 98%;
+    --weather-card: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 142 76% 5%;
+    --foreground: 60 30% 98%;
+
+    --card: 142 76% 8%;
+    --card-foreground: 60 30% 98%;
+
+    --popover: 142 76% 8%;
+    --popover-foreground: 60 30% 98%;
+
+    --primary: 142 76% 40%;
+    --primary-foreground: 60 30% 98%;
+
+    --secondary: 36 86% 45%;
+    --secondary-foreground: 60 30% 98%;
+
+    --muted: 142 20% 15%;
+    --muted-foreground: 142 20% 70%;
+
+    --accent: 142 76% 15%;
+    --accent-foreground: 142 76% 60%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 60 30% 98%;
+
+    --border: 142 20% 20%;
+    --input: 142 20% 20%;
+    --ring: 142 76% 40%;
+
+    --sidebar-background: 142 76% 3%;
+    --sidebar-foreground: 60 30% 98%;
+    --sidebar-primary: 142 76% 40%;
+    --sidebar-primary-foreground: 60 30% 98%;
+    --sidebar-accent: 142 20% 10%;
+    --sidebar-accent-foreground: 142 76% 60%;
+    --sidebar-border: 142 20% 20%;
+    --sidebar-ring: 142 76% 40%;
+
+    /* WeatherAndRadar.in Palette Dark */
+    --weather-primary: 202 100% 15%;
+    --weather-secondary: 202 100% 25%;
+    --weather-accent: 48 100% 40%;
+    --weather-bg: 210 20% 5%;
+    --weather-card: 210 20% 8%;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/30 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl;
+  }
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+  .glass-premium {
+    @apply bg-white/40 dark:bg-white/[0.03] backdrop-blur-[40px] border border-white/30 dark:border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.5)];
+  }
+  .glass-card {
+    @apply bg-white/10 dark:bg-white/[0.02] backdrop-blur-md border border-white/20 dark:border-white/5 hover:bg-white/20 dark:hover:bg-white/10 transition-all duration-500;
+  }
+  .text-glow {
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-emerald-50/50 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-emerald-200 rounded-full hover:bg-emerald-300 transition-colors;
+  }
+  
+  /* Weather Specific Utilities */
+  .weather-card {
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+  .weather-gradient {
+    @apply bg-gradient-to-br from-[#004d73] to-[#0074ad] text-white;
+  }
+  .weather-grid-item {
+    @apply flex flex-col p-4 items-center justify-center text-center space-y-2 border-r last:border-r-0 border-slate-100 dark:border-slate-800;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    font-family: 'Open Sans', 'Inter', sans-serif;
+  }
+
+  /* Global Theme Overrides for Hardcoded Tailwind Classes */
+  .dark {
+    /* Background Overrides */
+    .bg-white:not(.keep-white) {
+      @apply bg-card;
+    }
+    .bg-stone-50:not(.keep-stone) {
+      @apply bg-background;
+    }
+    .bg-slate-50:not(.keep-slate) {
+      @apply bg-muted/20;
+    }
+    .bg-muted\/30:not(.keep-muted) {
+      @apply bg-muted/10;
+    }
+    
+    /* Text Overrides */
+    .text-slate-900:not(.keep-dark),
+    .text-slate-800:not(.keep-dark),
+    .text-slate-700:not(.keep-dark) {
+      @apply text-foreground;
+    }
+    .text-slate-600:not(.keep-muted),
+    .text-slate-500:not(.keep-muted) {
+      @apply text-muted-foreground;
+    }
+    .text-black:not(.keep-dark) {
+      @apply text-foreground;
+    }
+
+    /* Border Overrides */
+    .border-slate-200:not(.keep-border),
+    .border-slate-100:not(.keep-border) {
+      @apply border-border;
+    }
+    .border-primary\/5:not(.keep-border) {
+      @apply border-primary/20;
+    }
+
+    /* Card Overrides */
+    .bg-card {
+      @apply bg-slate-900/50 border-white/10;
+    }
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.glow-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 2px;
+  background: linear-gradient(120deg, #00ffcc, #00ccff, #7a5cff, #00ffcc);
+  background-size: 300% 300%;
+  animation: borderMove 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  z-index: 1;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 24px;
+  background: inherit;
+  filter: blur(20px);
+  opacity: 0.85;
+  z-index: -1;
+}
+
+.glow-card-inner {
+  position: relative;
+  border-radius: 22px;
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(40px);
+  padding: 40px;
+  overflow: hidden;
+}
+
+/* ── Navbar & Navigation Enhancements (TRULY INSANE LEVEL) ── */
+.nav-link-item {
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, color, filter;
+}
+
+.nav-indicator-pill {
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--primary));
+  border-radius: 0.75rem; /* rounded-xl */
+  z-index: -1;
+  box-shadow: 
+    0 8px 25px -5px rgba(16, 185, 129, 0.4),
+    0 0 15px rgba(16, 185, 129, 0.2),
+    inset 0 0 12px rgba(255, 255, 255, 0.15);
+  will-change: transform, width, height, opacity;
+  filter: blur(0.5px); /* ultra subtle soft edge */
+}
+
+.nav-glow-active {
+  filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.4)) 
+          drop-shadow(0 0 5px rgba(16, 185, 129, 0.2));
+  transition: filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-icon-lift {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, filter, color;
+}
+
+.nav-link-item:hover .nav-icon-lift {
+  transform: translateY(-4px) scale(1.1);
+  filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.25));
+}
+
+.nav-link-item:hover {
+  transform: scale(1.03);
+  color: hsl(var(--primary));
+}
+
+.nav-indicator-pill-vertical {
+  position: absolute;
+  inset: 2px;
+  background: rgba(16, 185, 129, 0.15);
+  border-left: 3px solid hsl(var(--primary));
+  border-radius: 0.5rem;
+  z-index: -1;
+  box-shadow: -5px 0 20px rgba(16, 185, 129, 0.2);
+  will-change: transform, height;
+}
+
+.dark .nav-indicator-pill-vertical {
+  background: rgba(16, 185, 129, 0.25);
+}
+
+.dropdown-item-hover {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, background-color, box-shadow;
+}
+
+.dropdown-item-hover:hover {
+  transform: translateX(12px) scale(1.03);
+  background: rgba(16, 185, 129, 0.12) !important;
+  box-shadow: 
+    0 12px 30px -10px rgba(16, 185, 129, 0.25),
+    0 4px 15px -2px rgba(0, 0, 0, 0.08);
+}
+
+.dropdown-glass {
+  @apply bg-background/95 backdrop-blur-2xl border-primary/10 shadow-2xl;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+/* Premium Global Utilities */
+.premium-card {
+  border-radius: 20px;
+  background: hsl(var(--background) / 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid hsl(var(--primary) / 0.1);
+  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift {
+  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2), 0 0 20px rgba(16, 185, 129, 0.1);
+  border-color: hsl(var(--primary) / 0.3);
+}
+
+.premium-button {
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+}
+
+.section-fade-in {
+  animation: sectionFadeIn 800ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ANTIGRAVITY SYSTEM ANIMATIONS */
+@keyframes antigravity-float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(2deg); }
+  66% { transform: translateY(5px) rotate(-1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.antigravity-float {
+  animation: antigravity-float 8s ease-in-out infinite;
+}
+
+.antigravity-float-slow {
+  animation: antigravity-float 12s ease-in-out infinite;
+}
+
+@keyframes bg-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 -100%; }
+}
+
+.antigravity-particles {
+  background-image: radial-gradient(circle, rgba(52, 211, 153, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, transparent, black, transparent);
+  animation: bg-scroll 30s linear infinite;
+}
+
+/* Weather Specific Animations */
+@keyframes rain {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-rain {
+  animation: rain 1s linear infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+/* HUD & Radar Animations */
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-radar {
+  animation: radar-spin 4s linear infinite;
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.animate-scan {
+  animation: scan-line 3s ease-in-out infinite;
+}
+
+.hud-dashed-circle {
+  stroke-dasharray: 4 4;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 20s linear infinite;
+}
